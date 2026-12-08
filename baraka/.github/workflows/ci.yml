@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: baraka
+          POSTGRES_USER: baraka
+          POSTGRES_PASSWORD: baraka
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U baraka" --health-interval 5s --health-retries 10
+    env:
+      DJANGO_SECRET_KEY: ci-secret
+      POSTGRES_DB: baraka
+      POSTGRES_USER: baraka
+      POSTGRES_PASSWORD: baraka
+      POSTGRES_HOST: localhost
+      TEST_DB: postgres
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Migrations à jour
+        run: python manage.py makemigrations --check --dry-run
+      - name: Tests (pytest-django)
+        run: pytest
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install --no-audit --no-fund
+      - name: Typecheck et build
+        run: npm run build

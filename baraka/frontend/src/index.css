@@ -1,0 +1,105 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+/* Charte graphique issue de la maquette Figma Make « Professionalize App Design and Pages » */
+@theme {
+  --font-sans: "Manrope", "IBM Plex Sans Arabic", sans-serif;
+  --font-display: "DM Serif Display", "IBM Plex Sans Arabic", serif;
+  --color-canvas: #f5f6f1;
+  --color-ink: #17231f;
+  --color-muted: #6e7a75;
+  --color-line: #e1e5de;
+  --color-primary: #176b50;
+  --color-primary-deep: #103f34;
+  --color-mint-soft: #e2f2ea;
+  --color-coral: #ed765e;
+  --color-coral-soft: #f8dfd9;
+  --color-amber: #d79b38;
+  --color-amber-soft: #f7ebce;
+  --color-sage: #78a58d;
+  --color-sage-soft: #dfece5;
+  --color-blue: #638da4;
+  --color-blue-soft: #e0ebef;
+  --color-sand: #f1e5cb;
+  --shadow-soft: 0 10px 28px rgba(23, 107, 80, 0.2);
+  --shadow-card: 0 12px 40px rgba(38, 55, 48, 0.07);
+}
+
+@layer base {
+  * { border-color: var(--color-line); }
+  html { scroll-behavior: smooth; }
+  body { min-width: 320px; background: var(--color-canvas); color: var(--color-ink); font-family: var(--font-sans); }
+  html[lang="ar"] body { font-family: "IBM Plex Sans Arabic", "Manrope", sans-serif; }
+  html[lang="ar"] .font-display { font-family: "IBM Plex Sans Arabic", serif; font-weight: 700; }
+  button, a { cursor: pointer; }
+  button:disabled { cursor: not-allowed; opacity: 0.55; }
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--color-primary) 25%, transparent);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .card { @apply relative rounded-3xl border border-line/80 bg-white shadow-card; }
+  .eyebrow { @apply text-[0.65rem] font-extrabold uppercase tracking-[0.18em] text-primary; }
+  .section-title { @apply mt-1.5 text-xl font-extrabold tracking-tight sm:text-2xl; }
+  .nav-item { @apply flex items-center gap-3 rounded-2xl px-3.5 py-3 text-sm font-semibold text-muted transition hover:bg-canvas hover:text-ink; }
+  .nav-item-active { @apply bg-mint-soft text-primary shadow-[inset_3px_0_0_var(--color-primary)]; }
+  .icon-button { @apply grid size-10 place-items-center rounded-2xl border border-line bg-white text-muted transition hover:-translate-y-0.5 hover:text-primary hover:shadow-card; }
+  .token-pill { @apply flex h-10 items-center gap-1.5 rounded-full border border-line bg-white px-3 text-xs text-amber transition hover:border-amber; }
+  .token-pill span { @apply hidden font-medium text-muted sm:inline; }
+  .button-primary { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-primary px-5 py-3 text-sm font-extrabold text-white transition hover:-translate-y-0.5 hover:bg-primary-deep hover:shadow-soft; }
+  .button-dark { @apply inline-flex items-center gap-2 rounded-2xl bg-ink px-5 py-3 text-sm font-extrabold text-white transition hover:-translate-y-0.5; }
+  .button-ghost { @apply inline-flex items-center gap-2 rounded-2xl border border-white/20 px-5 py-3 text-sm font-extrabold text-white transition hover:bg-white/10; }
+  .button-subtle { @apply inline-flex items-center justify-center gap-1.5 rounded-xl border border-line bg-white px-4 py-2 text-xs font-bold transition hover:border-primary hover:text-primary; }
+  .button-danger { @apply inline-flex items-center justify-center gap-1.5 rounded-xl border border-coral/40 bg-white px-4 py-2 text-xs font-bold text-coral transition hover:bg-coral-soft; }
+  .filter-button { @apply flex h-12 items-center justify-between gap-4 rounded-2xl border border-line bg-white px-4 text-sm font-bold text-muted transition hover:border-primary hover:text-primary; }
+  .form-control { @apply h-12 w-full rounded-2xl border border-line bg-canvas px-4 text-sm font-semibold outline-none transition focus:border-primary focus:ring-4 focus:ring-primary/10; }
+  .form-label { @apply mb-2 block text-xs font-bold text-muted; }
+  .form-error { @apply mt-1.5 block text-xs font-bold text-coral; }
+  .link-action { @apply inline-flex shrink-0 items-center gap-2 text-xs font-extrabold text-primary hover:underline; }
+  .icon-tile { @apply grid size-11 place-items-center rounded-2xl; }
+  .bg-sage { @apply bg-sage-soft text-primary; }
+  .bg-coral { @apply bg-coral-soft text-coral; }
+  .bg-amber { @apply bg-amber-soft text-amber; }
+  .bg-blue { @apply bg-blue-soft text-blue; }
+  .bg-muted-tile { @apply bg-canvas text-muted; }
+  .bg-sage-soft { background: linear-gradient(135deg, #d8e9de, #edf4e9); }
+  .bg-coral-soft { background: linear-gradient(135deg, #f6d1ca, #f9e7d7); }
+  .bg-amber-soft { background: linear-gradient(135deg, #f8e4b8, #f4efd8); }
+  .bg-blue-soft { background: linear-gradient(135deg, #d6e4eb, #ecf2f2); }
+  .bg-muted-soft { background: linear-gradient(135deg, #e7eae4, #f3f4ef); }
+  .badge { @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.65rem] font-extrabold whitespace-nowrap; }
+  .badge-sage { @apply bg-sage-soft text-primary; }
+  .badge-coral { @apply bg-white/85 text-coral; }
+  .badge-amber { @apply bg-white/85 text-amber; }
+  .badge-blue { @apply bg-blue-soft text-blue; }
+  .badge-muted { @apply bg-canvas text-muted; }
+  .progress-sage { @apply bg-primary; }
+  .progress-coral { @apply bg-coral; }
+  .progress-amber { @apply bg-amber; }
+  .progress-blue { @apply bg-blue; }
+  .progress-muted { @apply bg-muted; }
+  .floating-card { @apply absolute flex items-center gap-2 rounded-2xl border border-white/10 bg-white/10 px-4 py-3 text-xs font-bold shadow-xl backdrop-blur-md; }
+  .tab { @apply rounded-xl px-4 py-2 text-xs font-extrabold text-muted transition hover:text-ink; }
+  .tab-active { @apply bg-white text-primary shadow-card; }
+}
+
+.hero-grid { display: grid; grid-template-columns: 1.35fr 0.85fr; background-image: radial-gradient(circle at 15% 10%, rgba(255,255,255,.09), transparent 30%), linear-gradient(135deg, #103f34, #155b47); }
+.hero-orbit { position: absolute; border: 1px solid rgba(255,255,255,.13); border-radius: 999px; left: 50%; top: 50%; transform: translate(-50%,-50%); }
+.orbit-one { width: 18rem; height: 18rem; }
+.orbit-two { width: 27rem; height: 27rem; }
+.token-showcase { background-image: radial-gradient(circle at 85% 10%, rgba(255,255,255,.12), transparent 26%), linear-gradient(145deg, #103f34, #176b50); }
+.auth-panel { background-image: radial-gradient(circle at 20% 15%, rgba(255,255,255,.1), transparent 32%), linear-gradient(150deg, #103f34, #176b50); }
+
+/* Écriture de droite à gauche (arabe, FC6) */
+[dir="rtl"] .nav-item-active { box-shadow: inset -3px 0 0 var(--color-primary); }
+[dir="rtl"] .flip-rtl { transform: scaleX(-1); }
+
+@media (max-width: 1023px) {
+  .hero-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
