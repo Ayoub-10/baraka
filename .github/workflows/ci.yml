@@ -60,6 +60,8 @@ jobs:
     name: e2e (application réelle + captures)
     runs-on: ubuntu-latest
     needs: [backend, frontend]
+    permissions:
+      contents: write
     env:
       DB_ENGINE: sqlite
       DJANGO_DEBUG: "1"
@@ -107,3 +109,10 @@ jobs:
         with:
           name: e2e-screenshots
           path: frontend/e2e-screenshots
+      - name: Publier les captures sur la branche e2e-screenshots
+        if: always()
+        run: |
+          cd frontend/e2e-screenshots
+          git init -q && git checkout -q -b e2e-screenshots
+          git add . && git -c user.name="ci" -c user.email="ci@users.noreply.github.com" commit -qm "Captures e2e ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" e2e-screenshots

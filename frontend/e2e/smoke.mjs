@@ -37,6 +37,22 @@ function watch(page, label) {
   });
 }
 
+async function tryClick(page, label, selector) {
+  try {
+    await page.click(selector, { timeout: 8000 });
+  } catch (err) {
+    problems.push(`[${label}] could not click ${selector}: ${String(err.message).split("\n")[0]}`);
+    const hit = await page.evaluate((sel) => {
+      const el = document.querySelector(sel);
+      if (!el) return "element not found";
+      const r = el.getBoundingClientRect();
+      const top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+      return `button rect=${JSON.stringify(r)} hit=${top?.tagName}.${top?.className} viewport=${innerWidth} scrollX=${scrollX} docWidth=${document.documentElement.scrollWidth}`;
+    }, selector);
+    problems.push(`[${label}] ${hit}`);
+  }
+}
+
 async function login(page, email) {
   await page.goto(`${BASE}/connexion`);
   await page.fill('input[type="email"]', email);
@@ -116,6 +132,11 @@ try {
     await page.goto(`${BASE}/besoins`);
     await page.waitForLoadState("networkidle");
     await shot(page, "mobile__needs");
+    await tryClick(page, "mobile-fr", 'button[aria-label="Ouvrir le menu"]');
+    await page.waitForTimeout(400);
+    await shot(page, "mobile__menu-fr");
+    await page.goto(`${BASE}/besoins`);
+    await page.waitForLoadState("networkidle");
     await page.click('button[aria-haspopup="menu"]');
     await page.click('button:has-text("العربية")');
     await page.waitForTimeout(600);
@@ -124,7 +145,7 @@ try {
     await page.goto(`${BASE}/`);
     await page.waitForLoadState("networkidle");
     await shot(page, "mobile__dashboard-arabic");
-    await page.click('button[aria-label="فتح القائمة"]');
+    await tryClick(page, "mobile-ar", 'button[aria-label="فتح القائمة"]');
     await page.waitForTimeout(400);
     await shot(page, "mobile__menu-arabic");
     await context.close();
