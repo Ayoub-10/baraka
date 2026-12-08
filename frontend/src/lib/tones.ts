@@ -5,11 +5,11 @@ import type { Category, DonationStatus, MatchStatus, NeedStatus, OperationStatus
 export type Tone = "sage" | "coral" | "amber" | "blue" | "muted";
 
 export const TONE: Record<Tone, { tile: string; soft: string; badge: string; progress: string }> = {
-  sage: { tile: "bg-sage", soft: "bg-sage-soft", badge: "badge-sage", progress: "progress-sage" },
-  coral: { tile: "bg-coral", soft: "bg-coral-soft", badge: "badge-coral", progress: "progress-coral" },
-  amber: { tile: "bg-amber", soft: "bg-amber-soft", badge: "badge-amber", progress: "progress-amber" },
-  blue: { tile: "bg-blue", soft: "bg-blue-soft", badge: "badge-blue", progress: "progress-blue" },
-  muted: { tile: "bg-muted-tile", soft: "bg-muted-soft", badge: "badge-muted", progress: "progress-muted" },
+  sage: { tile: "tile-sage", soft: "bg-sage-soft", badge: "badge-sage", progress: "progress-sage" },
+  coral: { tile: "tile-coral", soft: "bg-coral-soft", badge: "badge-coral", progress: "progress-coral" },
+  amber: { tile: "tile-amber", soft: "bg-amber-soft", badge: "badge-amber", progress: "progress-amber" },
+  blue: { tile: "tile-blue", soft: "bg-blue-soft", badge: "badge-blue", progress: "progress-blue" },
+  muted: { tile: "tile-muted", soft: "bg-muted-soft", badge: "badge-muted", progress: "progress-muted" },
 };
 
 export const CATEGORY_ICON: Record<Category, LucideIcon> = {

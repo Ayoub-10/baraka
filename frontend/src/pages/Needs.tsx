@@ -189,7 +189,7 @@ export function NeedDetailPage() {
               </div>
             )}
 
-            <h3 className="mt-8 text-lg font-extrabold">{t("history.title")}</h3>
+            <h3 className="mt-8 text-lg font-extrabold">{t("needs.steps")}</h3>
             <div className="mt-4 grid gap-3 sm:grid-cols-3">
               {steps.map((step, index) => (
                 <div className={`rounded-2xl border p-4 ${step.done ? "border-primary/20 bg-mint-soft" : "border-line bg-canvas"}`} key={step.label}>

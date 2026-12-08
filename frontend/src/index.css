@@ -27,8 +27,8 @@
 
 @layer base {
   * { border-color: var(--color-line); }
-  html { scroll-behavior: smooth; }
-  body { min-width: 320px; background: var(--color-canvas); color: var(--color-ink); font-family: var(--font-sans); }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body { overflow-x: clip; min-width: 320px; background: var(--color-canvas); color: var(--color-ink); font-family: var(--font-sans); }
   html[lang="ar"] body { font-family: "IBM Plex Sans Arabic", "Manrope", sans-serif; }
   html[lang="ar"] .font-display { font-family: "IBM Plex Sans Arabic", serif; font-weight: 700; }
   button, a { cursor: pointer; }
@@ -59,11 +59,12 @@
   .form-error { @apply mt-1.5 block text-xs font-bold text-coral; }
   .link-action { @apply inline-flex shrink-0 items-center gap-2 text-xs font-extrabold text-primary hover:underline; }
   .icon-tile { @apply grid size-11 place-items-center rounded-2xl; }
-  .bg-sage { @apply bg-sage-soft text-primary; }
-  .bg-coral { @apply bg-coral-soft text-coral; }
-  .bg-amber { @apply bg-amber-soft text-amber; }
-  .bg-blue { @apply bg-blue-soft text-blue; }
-  .bg-muted-tile { @apply bg-canvas text-muted; }
+  /* Pastilles d'icône : noms distincts des utilitaires bg-* (sinon la couleur pleine masque l'icône) */
+  .tile-sage { @apply bg-sage-soft text-primary; }
+  .tile-coral { @apply bg-coral-soft text-coral; }
+  .tile-amber { @apply bg-amber-soft text-amber; }
+  .tile-blue { @apply bg-blue-soft text-blue; }
+  .tile-muted { @apply bg-canvas text-muted; }
   .bg-sage-soft { background: linear-gradient(135deg, #d8e9de, #edf4e9); }
   .bg-coral-soft { background: linear-gradient(135deg, #f6d1ca, #f9e7d7); }
   .bg-amber-soft { background: linear-gradient(135deg, #f8e4b8, #f4efd8); }

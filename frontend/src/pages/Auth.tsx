@@ -137,7 +137,7 @@ export function RegisterPage() {
               return (
                 <button type="button" key={role} onClick={() => setForm((f) => ({ ...f, role }))} aria-pressed={active}
                   className={`flex items-start gap-3 rounded-2xl border p-4 text-start transition ${active ? "border-primary bg-mint-soft ring-2 ring-primary/10" : "border-line hover:border-muted"}`}>
-                  <span className={`icon-tile shrink-0 ${active ? "bg-primary text-white" : "bg-sage"}`}><Icon size={19} /></span>
+                  <span className={`icon-tile shrink-0 ${active ? "bg-primary text-white" : "tile-sage"}`}><Icon size={19} /></span>
                   <span>
                     <span className="block text-sm font-extrabold">{t(`roles.${role}`)}</span>
                     <span className="mt-0.5 block text-xs leading-5 text-muted">{t(`auth.roleHint.${role}`)}</span>

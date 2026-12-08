@@ -96,7 +96,7 @@ export function AppShell() {
   return (
     <div className="min-h-screen bg-canvas text-ink">
       {mobileOpen && <button className="fixed inset-0 z-40 bg-ink/40 lg:hidden" aria-label={t("nav.closeMenu")} onClick={() => setMobileOpen(false)} />}
-      <aside className={`fixed inset-y-0 start-0 z-50 flex w-[17.5rem] flex-col overflow-y-auto border-e border-line bg-white p-5 transition-transform duration-300 lg:translate-x-0 ${mobileOpen ? "translate-x-0" : "-translate-x-full rtl:translate-x-full"}`}>
+      <aside className={`fixed inset-y-0 start-0 z-50 flex w-[17.5rem] flex-col overflow-y-auto border-e border-line bg-white p-5 transition-transform duration-300 lg:translate-x-0 ${mobileOpen ? "translate-x-0" : "-translate-x-full rtl:translate-x-full max-lg:invisible"}`}>
         <div className="flex items-center justify-between px-2 py-3">
           <Brand />
           <button className="icon-button lg:hidden" aria-label={t("nav.closeMenu")} onClick={() => setMobileOpen(false)}><X size={19} /></button>

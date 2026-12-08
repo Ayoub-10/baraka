@@ -240,6 +240,7 @@ export const en: Dict = {
     about: "About this need",
     validatedBy: "Validated by {name}",
     progress: "Progress",
+    steps: "Steps",
     responsibleAssociation: "Responsible association",
     identityVerified: "Verified identity",
     contribute: "I can contribute",

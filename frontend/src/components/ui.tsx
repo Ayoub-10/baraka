@@ -78,7 +78,7 @@ export function ErrorBox({ error, onRetry }: { error: Error | null; onRetry?: ()
   if (!error) return null;
   return (
     <div className="card flex flex-col items-start gap-3 border-coral/30 p-5 sm:flex-row sm:items-center" role="alert">
-      <div className="icon-tile bg-coral"><TriangleAlert size={19} /></div>
+      <div className="icon-tile tile-coral"><TriangleAlert size={19} /></div>
       <p className="flex-1 text-sm font-semibold">{error.message || t("common.error")}</p>
       {onRetry && <button className="button-subtle" onClick={onRetry}>{t("common.retry")}</button>}
     </div>

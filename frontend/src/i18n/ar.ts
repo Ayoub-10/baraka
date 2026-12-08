@@ -240,6 +240,7 @@ export const ar: Dict = {
     about: "حول هذا الاحتياج",
     validatedBy: "اعتمدته {name}",
     progress: "نسبة التقدّم",
+    steps: "المراحل",
     responsibleAssociation: "الجمعية المسؤولة",
     identityVerified: "هوية موثَّقة",
     contribute: "أستطيع المساهمة",

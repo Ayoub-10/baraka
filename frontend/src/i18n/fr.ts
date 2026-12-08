@@ -254,6 +254,7 @@ export const fr = {
     about: "À propos de ce besoin",
     validatedBy: "Validé par {name}",
     progress: "Progression",
+    steps: "Étapes",
     responsibleAssociation: "Association responsable",
     identityVerified: "Identité vérifiée",
     contribute: "Je peux contribuer",
