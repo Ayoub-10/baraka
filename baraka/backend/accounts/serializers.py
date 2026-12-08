@@ -1,4 +1,5 @@
 from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import transaction
 from rest_framework import serializers
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
@@ -100,7 +101,10 @@ class RegisterSerializer(serializers.ModelSerializer):
         if attrs["role"] == "association" and not attrs.get("association_name", "").strip():
             raise serializers.ValidationError({"association_name": "Le nom de l'association est obligatoire."})
         candidate = User(email=attrs["email"], first_name=attrs.get("first_name", ""), last_name=attrs.get("last_name", ""))
-        validate_password(attrs["password"], user=candidate)
+        try:
+            validate_password(attrs["password"], user=candidate)
+        except DjangoValidationError as exc:
+            raise serializers.ValidationError({"password": list(exc.messages)}) from exc
         return attrs
 
     @transaction.atomic
@@ -134,7 +138,10 @@ class ChangePasswordSerializer(serializers.Serializer):
         user = self.context["request"].user
         if not user.check_password(attrs["current_password"]):
             raise serializers.ValidationError({"current_password": "Mot de passe actuel incorrect."})
-        validate_password(attrs["new_password"], user=user)
+        try:
+            validate_password(attrs["new_password"], user=user)
+        except DjangoValidationError as exc:
+            raise serializers.ValidationError({"new_password": list(exc.messages)}) from exc
         return attrs
 
 

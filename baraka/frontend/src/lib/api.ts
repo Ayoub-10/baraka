@@ -15,7 +15,8 @@ export class ApiError extends Error {
 
   constructor(status: number, data: unknown) {
     const fields = flattenErrors(data);
-    super(fields.detail || fields.non_field_errors || Object.values(fields)[0] || `Erreur ${status}`);
+    if (!fields.detail && fields.non_field_errors) fields.detail = fields.non_field_errors;
+    super(fields.detail || Object.values(fields)[0] || `Erreur ${status}`);
     this.status = status;
     this.data = data;
     this.fields = fields;
