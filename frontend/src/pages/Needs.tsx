@@ -153,7 +153,7 @@ export function NeedDetailPage() {
       <button className="link-action mb-6" onClick={() => navigate(-1)}><Arrow size={16} back />{t("needs.backToNeeds")}</button>
       {need.is_hidden && <div className="mb-5"><Alert tone="coral">{t("needs.hiddenBanner")}</Alert></div>}
       {actionError && <div className="mb-5"><Alert tone="coral">{actionError}</Alert></div>}
-      <div className="grid gap-6 xl:grid-cols-[1.35fr_.75fr]">
+      <div className="grid gap-6 grid-cols-1 xl:grid-cols-[minmax(0,1.35fr)_minmax(0,.75fr)]">
         <section className="card overflow-hidden">
           <div className={`relative flex min-h-56 items-end p-7 ${TONE[tone].soft}`}>
             <div className="absolute end-8 top-8 grid size-20 place-items-center rounded-3xl bg-white/70 text-primary shadow-card"><Icon size={36} /></div>

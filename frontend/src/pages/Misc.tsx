@@ -124,7 +124,7 @@ export function TokensPage() {
   };
 
   return (
-    <div className="grid gap-6 xl:grid-cols-[1fr_1.3fr]">
+    <div className="grid gap-6 grid-cols-1 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
       <section className="token-showcase rounded-[2rem] bg-primary-deep p-8 text-white">
         <p className="text-xs font-bold uppercase tracking-[0.18em] text-white/60">{t("tokens.balance")}</p>
         <div className="mt-4 flex items-center gap-4">
@@ -214,7 +214,7 @@ export function AccountPage() {
   };
 
   return (
-    <div className="grid gap-6 xl:grid-cols-[1fr_1.6fr]">
+    <div className="grid gap-6 grid-cols-1 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
       <aside className="card h-fit p-6 text-center">
         <div className="mx-auto grid size-24 place-items-center rounded-full bg-sand font-display text-3xl text-primary">{initials(user!.display_name)}</div>
         <h2 className="mt-4 text-xl font-extrabold">{user!.display_name}</h2>

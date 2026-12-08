@@ -80,7 +80,7 @@ export function DashboardPage() {
         )}
       </section>
 
-      <section className="grid gap-5 xl:grid-cols-[1.45fr_1fr]">
+      <section className="grid gap-5 grid-cols-1 xl:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
         <article className="card p-6">
           <div className="flex items-center justify-between">
             <div><p className="eyebrow">{t("dashboard.traceability")}</p><h2 className="section-title">{t("dashboard.recentActivity")}</h2></div>

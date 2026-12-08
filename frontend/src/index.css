@@ -86,7 +86,7 @@
   .tab-active { @apply bg-white text-primary shadow-card; }
 }
 
-.hero-grid { display: grid; grid-template-columns: 1.35fr 0.85fr; background-image: radial-gradient(circle at 15% 10%, rgba(255,255,255,.09), transparent 30%), linear-gradient(135deg, #103f34, #155b47); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr); background-image: radial-gradient(circle at 15% 10%, rgba(255,255,255,.09), transparent 30%), linear-gradient(135deg, #103f34, #155b47); }
 .hero-orbit { position: absolute; border: 1px solid rgba(255,255,255,.13); border-radius: 999px; left: 50%; top: 50%; transform: translate(-50%,-50%); }
 .orbit-one { width: 18rem; height: 18rem; }
 .orbit-two { width: 27rem; height: 27rem; }
@@ -98,7 +98,7 @@
 [dir="rtl"] .flip-rtl { transform: scaleX(-1); }
 
 @media (max-width: 1023px) {
-  .hero-grid { grid-template-columns: 1fr; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {

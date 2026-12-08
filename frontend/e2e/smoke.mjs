@@ -53,6 +53,19 @@ async function tryClick(page, label, selector) {
   }
 }
 
+async function checkWidth(page, label) {
+  const { doc, view } = await page.evaluate(() => ({ doc: document.documentElement.scrollWidth, view: window.innerWidth }));
+  if (doc > view + 1) problems.push(`[${label}] page is wider than the screen (${doc}px > ${view}px)`);
+}
+
+async function mobileVisit(page, label, path) {
+  await page.goto(`${BASE}${path}`);
+  await page.waitForLoadState("networkidle");
+  await page.waitForTimeout(300);
+  await checkWidth(page, `${label} ${path}`);
+  await shot(page, `${label}__${slug(path)}`);
+}
+
 async function login(page, email) {
   await page.goto(`${BASE}/connexion`);
   await page.fill('input[type="email"]', email);
@@ -128,7 +141,9 @@ try {
     const page = await context.newPage();
     watch(page, "mobile");
     await login(page, "donateur@baraka.dz");
-    await shot(page, "mobile__dashboard");
+    for (const path of ["/", "/besoins/1", "/dons", "/dons/nouveau", "/dons/1", "/mises-en-relation", "/operations", "/operations/1", "/notifications", "/jetons", "/compte", "/communaute"]) {
+      await mobileVisit(page, "mobile", path);
+    }
     await page.goto(`${BASE}/besoins`);
     await page.waitForLoadState("networkidle");
     await shot(page, "mobile__needs");
@@ -142,9 +157,9 @@ try {
     await page.waitForTimeout(600);
     const dir = await page.evaluate(() => document.documentElement.dir);
     if (dir !== "rtl") problems.push(`[mobile] Arabic did not switch to RTL (dir=${dir})`);
+    for (const path of ["/", "/besoins", "/besoins/1", "/jetons"]) await mobileVisit(page, "mobile-ar", path);
     await page.goto(`${BASE}/`);
     await page.waitForLoadState("networkidle");
-    await shot(page, "mobile__dashboard-arabic");
     await tryClick(page, "mobile-ar", 'button[aria-label="فتح القائمة"]');
     await page.waitForTimeout(400);
     await shot(page, "mobile__menu-arabic");
