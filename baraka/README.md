@@ -126,6 +126,9 @@ cd frontend
 npm install
 npm run dev                           # http://localhost:5173 (le proxy Vite relaie /api vers :8000)
 ```
+# Login :
+email : donateur@baraka.dz
+password : Baraka2026!
 
 ---
 
