@@ -97,8 +97,12 @@ export function RegisterPage() {
   const { t, lang } = useI18n();
   const { user, register } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  // Rôle présélectionné depuis la page d'accueil (cartes « Pour qui ? »).
+  const presetRole = (location.state as { role?: RegisterPayload["role"] } | null)?.role;
+  const initialRole = ROLE_CARDS.some((c) => c.role === presetRole) ? presetRole! : "donor";
   const [form, setForm] = useState<RegisterPayload>({
-    email: "", password: "", first_name: "", last_name: "", role: "donor", phone: "", wilaya: "", commune: "",
+    email: "", password: "", first_name: "", last_name: "", role: initialRole, phone: "", wilaya: "", commune: "",
     association_name: "", registration_number: "", association_description: "",
   });
   const [errors, setErrors] = useState<FieldErrors>({});
