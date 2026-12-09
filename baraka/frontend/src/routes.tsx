@@ -7,6 +7,7 @@ import type { Role } from "@/lib/types";
 import { AdminPage } from "@/pages/Admin";
 import { LoginPage, RegisterPage } from "@/pages/Auth";
 import { DashboardPage } from "@/pages/Dashboard";
+import { LandingPage } from "@/pages/Landing";
 import { BrowseDonationsPage, DonationDetailPage, DonationFormPage, MyDonationsPage } from "@/pages/Donations";
 import { MatchesPage } from "@/pages/Matches";
 import { AccountPage, CommunityPage, NotFoundPage, NotificationsPage, TokensPage } from "@/pages/Misc";
@@ -18,6 +19,8 @@ function RequireAuth() {
   const { user, ready } = useAuth();
   const location = useLocation();
   if (!ready) return <div className="min-h-screen bg-canvas"><Loader /></div>;
+  // Visiteur non connecté sur l'accueil : page de présentation publique.
+  if (!user && location.pathname === "/") return <LandingPage />;
   if (!user) return <Navigate to="/connexion" replace state={{ from: location.pathname + location.search }} />;
   return <Outlet />;
 }

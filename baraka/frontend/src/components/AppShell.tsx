@@ -165,7 +165,7 @@ export function AppShell() {
                   </div>
                   <div className="my-1 border-t border-line" />
                   <button className="nav-item w-full" role="menuitem" onClick={() => navigate("/compte")}><Settings size={17} />{t("nav.settings")}</button>
-                  <button className="nav-item w-full text-coral hover:text-coral" role="menuitem" onClick={() => { logout(); navigate("/connexion"); }}><LogOut size={17} className="flip-rtl" />{t("common.logout")}</button>
+                  <button className="nav-item w-full text-coral hover:text-coral" role="menuitem" onClick={() => { logout(); navigate("/"); }}><LogOut size={17} className="flip-rtl" />{t("common.logout")}</button>
                 </div>
               )}
             </div>
