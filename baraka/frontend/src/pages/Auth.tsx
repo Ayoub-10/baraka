@@ -11,7 +11,7 @@ function AuthLayout({ children }: { children: ReactNode }) {
   return (
     <div className="grid min-h-screen bg-canvas lg:grid-cols-[1fr_1.1fr]">
       <aside className="auth-panel relative hidden overflow-hidden p-12 text-white lg:flex lg:flex-col">
-        <Brand light />
+        <Link to="/" aria-label={t("common.home")}><Brand light /></Link>
         <div className="hero-orbit orbit-one" />
         <div className="hero-orbit orbit-two" />
         <div className="relative mt-auto max-w-md">
@@ -26,8 +26,22 @@ function AuthLayout({ children }: { children: ReactNode }) {
       </aside>
       <main className="flex flex-col p-5 sm:p-10">
         <div className="flex items-center justify-between">
-          <div className="lg:hidden"><Brand /></div>
-          <div className="ms-auto flex gap-1 rounded-2xl bg-white p-1 shadow-card">
+          <Link className="lg:hidden" to="/" aria-label={t("common.home")}><Brand /></Link>
+          <label className="ms-auto sm:hidden">
+            <span className="sr-only">{t("common.language")}</span>
+            <select
+              aria-label={t("common.language")}
+              value={lang}
+              onChange={(event) => {
+                const language = LANGUAGES.find((l) => l.code === event.target.value);
+                if (language) setLang(language.code);
+              }}
+              className="h-10 w-[3.6rem] rounded-xl border border-line bg-white px-2 text-xs font-extrabold text-primary"
+            >
+              {LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.code.toUpperCase()}</option>)}
+            </select>
+          </label>
+          <div className="ms-auto hidden gap-1 rounded-2xl bg-white p-1 shadow-card sm:flex">
             {LANGUAGES.map((l) => (
               <button key={l.code} className={`tab ${lang === l.code ? "tab-active bg-mint-soft" : ""}`} onClick={() => setLang(l.code)}>{l.label}</button>
             ))}

@@ -80,10 +80,10 @@ export function DashboardPage() {
         )}
       </section>
 
-      <section className="grid gap-5 xl:grid-cols-[1.45fr_1fr]">
-        <article className="card p-6">
-          <div className="flex items-center justify-between">
-            <div><p className="eyebrow">{t("dashboard.traceability")}</p><h2 className="section-title">{t("dashboard.recentActivity")}</h2></div>
+      <section className="grid min-w-0 gap-5 xl:grid-cols-[1.45fr_1fr]">
+        <article className="card min-w-0 p-6">
+          <div className="flex min-w-0 items-center justify-between gap-3">
+            <div className="min-w-0"><p className="eyebrow">{t("dashboard.traceability")}</p><h2 className="section-title">{t("dashboard.recentActivity")}</h2></div>
             <button className="icon-button" onClick={() => navigate("/notifications")} aria-label={t("nav.notifications")}><Arrow size={18} /></button>
           </div>
           <div className="mt-5 divide-y divide-line">
@@ -101,7 +101,7 @@ export function DashboardPage() {
             })}
           </div>
         </article>
-        <article className="card relative overflow-hidden bg-sand p-6">
+        <article className="card relative min-w-0 overflow-hidden bg-sand p-6">
           <div className="absolute -bottom-14 -end-12 size-52 rounded-full border-[36px] border-white/30" />
           <div className="relative">
             <span className="grid size-11 place-items-center rounded-2xl bg-amber text-white"><Coins size={22} /></span>

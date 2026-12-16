@@ -1,5 +1,5 @@
 import { Box, Clock3, MapPin } from "lucide-react";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { useI18n } from "@/i18n";
 import { CATEGORY_ICON, DONATION_TONE, NEED_TONE, TONE, URGENCY_TONE, type Tone } from "@/lib/tones";
 import type { DonationListItem, NeedListItem } from "@/lib/types";
@@ -51,17 +51,16 @@ export function ListRow({ tone, title, badge, subtitle, meta, to, icon: Icon = B
   to: string;
   icon?: typeof Box;
 }) {
-  const navigate = useNavigate();
   return (
-    <article className="card flex cursor-pointer flex-col gap-5 p-5 transition hover:-translate-y-0.5 sm:flex-row sm:items-center" onClick={() => navigate(to)}>
+    <Link to={to} className="card group flex flex-col gap-5 p-5 transition hover:-translate-y-0.5 focus-visible:-translate-y-0.5 sm:flex-row sm:items-center">
       <div className={`icon-tile ${TONE[tone].tile}`}><Icon size={21} /></div>
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-3"><h3 className="font-extrabold">{title}</h3><Badge tone={tone}>{badge}</Badge></div>
         <p className="mt-2 text-sm text-muted">{subtitle}</p>
       </div>
       {meta && <div className="flex items-center gap-2 text-xs text-muted"><Clock3 size={15} />{meta}</div>}
-      <button className="icon-button" aria-label={title} onClick={(e) => { e.stopPropagation(); navigate(to); }}><Arrow size={18} /></button>
-    </article>
+      <span className="icon-button shrink-0 transition group-hover:text-primary" aria-hidden="true"><Arrow size={18} /></span>
+    </Link>
   );
 }
 

@@ -1,5 +1,5 @@
 import {
-  BadgeCheck, Building2, CheckCircle2, Coins, Gift, HandHeart, HeartHandshake, History, MapPinned, PackageCheck,
+  BadgeCheck, Building2, CheckCircle2, Coins, Gift, HandHeart, HeartHandshake, History, LogIn, MapPinned, PackageCheck,
   ShieldCheck, Sparkles, Truck, UsersRound, type LucideIcon,
 } from "lucide-react";
 import { Link } from "react-router";
@@ -34,8 +34,26 @@ const TRUST: { key: string; icon: LucideIcon }[] = [
   { key: "wilayas", icon: MapPinned },
 ];
 
-function LanguageSwitch({ light = false }: { light?: boolean }) {
+function LanguageSwitch({ light = false, compact = false }: { light?: boolean; compact?: boolean }) {
   const { lang, setLang, t } = useI18n();
+  if (compact) {
+    return (
+      <label>
+        <span className="sr-only">{t("common.language")}</span>
+        <select
+          aria-label={t("common.language")}
+          value={lang}
+          onChange={(event) => {
+            const language = LANGUAGES.find((l) => l.code === event.target.value);
+            if (language) setLang(language.code);
+          }}
+          className="h-10 w-[3.6rem] rounded-xl border border-line bg-white px-2 text-xs font-extrabold text-primary max-[359px]:w-12"
+        >
+          {LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.code.toUpperCase()}</option>)}
+        </select>
+      </label>
+    );
+  }
   return (
     <div role="group" aria-label={t("common.language")} className={`flex gap-1 rounded-2xl p-1 ${light ? "bg-white/10" : "bg-white shadow-card"}`}>
       {LANGUAGES.map((l) => (
@@ -106,11 +124,15 @@ export function LandingPage() {
     <div className="min-h-screen bg-canvas text-ink">
       {/* Barre supérieure */}
       <header className="sticky top-0 z-30 border-b border-line/70 bg-canvas/85 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center gap-3 px-5 py-3 sm:px-8">
-          <Link to="/" aria-label={t("common.appName")}><Brand /></Link>
+        <div className="mx-auto flex max-w-6xl items-center gap-2 px-5 py-3 max-[359px]:gap-1 max-[359px]:px-3 sm:gap-3 sm:px-8">
+          <Link to="/" aria-label={t("common.appName")}><Brand compact /></Link>
           <div className="ms-auto hidden md:block"><LanguageSwitch /></div>
-          <Link to="/connexion" className="button-ghost ms-auto hidden sm:inline-flex md:ms-0">{t("landing.login")}</Link>
-          <Link to="/inscription" className="button-primary ms-auto sm:ms-0">{t("landing.signup")}</Link>
+          <div className="ms-auto rtl:ms-0 md:hidden"><LanguageSwitch compact /></div>
+          <Link to="/connexion" className="button-subtle size-10 shrink-0 p-0 sm:h-11 sm:w-auto sm:px-4 sm:py-2" aria-label={t("landing.login")}>
+            <LogIn size={17} className="sm:hidden" />
+            <span className="sr-only sm:not-sr-only">{t("landing.login")}</span>
+          </Link>
+          <Link to="/inscription" className="button-primary ms-0 shrink-0 px-3 py-2 text-xs sm:px-5 sm:py-3 sm:text-sm">{t("landing.signup")}</Link>
         </div>
       </header>
 

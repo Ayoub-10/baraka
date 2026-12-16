@@ -4,16 +4,16 @@ import { useI18n } from "@/i18n";
 import { TONE, type Tone } from "@/lib/tones";
 import { WILAYAS } from "@/lib/wilayas";
 
-export function Brand({ light = false }: { light?: boolean }) {
+export function Brand({ light = false, compact = false }: { light?: boolean; compact?: boolean }) {
   const { t } = useI18n();
   return (
-    <div className="flex items-center gap-3">
-      <div className={`grid size-11 place-items-center rounded-2xl shadow-soft ${light ? "bg-white text-primary" : "bg-primary text-white"}`}>
+    <div className={`flex items-center gap-3 ${compact ? "max-[359px]:gap-2" : ""}`}>
+      <div className={`grid size-11 place-items-center rounded-2xl shadow-soft ${compact ? "max-[359px]:size-9" : ""} ${light ? "bg-white text-primary" : "bg-primary text-white"}`}>
         <HeartHandshake size={23} strokeWidth={2.2} />
       </div>
       <div>
-        <div className={`font-display text-[1.65rem] leading-none ${light ? "text-white" : "text-ink"}`}>{t("common.appName")}</div>
-        <div className={`mt-1 text-[0.62rem] font-bold uppercase tracking-[0.19em] ${light ? "text-white/60" : "text-muted"}`}>{t("common.tagline")}</div>
+        <div className={`font-display text-[1.65rem] leading-none ${compact ? "max-[359px]:text-xl" : ""} ${light ? "text-white" : "text-ink"}`}>{t("common.appName")}</div>
+        <div className={`mt-1 text-[0.62rem] font-bold uppercase tracking-[0.19em] ${compact ? "max-[359px]:hidden" : ""} ${light ? "text-white/60" : "text-muted"}`}>{t("common.tagline")}</div>
       </div>
     </div>
   );

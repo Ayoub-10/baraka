@@ -52,6 +52,7 @@ const TITLES: [RegExp, string][] = [
 
 export function AppShell() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [desktopNav, setDesktopNav] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [unread, setUnread] = useState(0);
   const [points, setPoints] = useState<number | null>(null);
@@ -59,6 +60,14 @@ export function AppShell() {
   const navigate = useNavigate();
   const { t, lang, setLang, formatNumber } = useI18n();
   const { user, logout, updateUser } = useAuth();
+
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 1024px)");
+    const update = () => setDesktopNav(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
 
   // Compteur de notifications non lues + solde de jetons (rafraîchis régulièrement).
   useEffect(() => {
@@ -92,11 +101,12 @@ export function AppShell() {
   };
 
   const link = ({ isActive }: { isActive: boolean }) => `nav-item ${isActive ? "nav-item-active" : ""}`;
+  const mobileNavHidden = !desktopNav && !mobileOpen;
 
   return (
     <div className="min-h-screen bg-canvas text-ink">
       {mobileOpen && <button className="fixed inset-0 z-40 bg-ink/40 lg:hidden" aria-label={t("nav.closeMenu")} onClick={() => setMobileOpen(false)} />}
-      <aside className={`fixed inset-y-0 start-0 z-50 flex w-[17.5rem] flex-col overflow-y-auto border-e border-line bg-white p-5 transition-transform duration-300 lg:translate-x-0 ${mobileOpen ? "translate-x-0" : "-translate-x-full rtl:translate-x-full"}`}>
+      <aside aria-hidden={mobileNavHidden} inert={mobileNavHidden} className={`fixed inset-y-0 start-0 z-50 flex w-[17.5rem] flex-col overflow-y-auto border-e border-line bg-white p-5 transition-transform duration-300 lg:translate-x-0 ${mobileOpen ? "translate-x-0" : "-translate-x-full rtl:translate-x-full"}`}>
         <div className="flex items-center justify-between px-2 py-3">
           <Brand />
           <button className="icon-button lg:hidden" aria-label={t("nav.closeMenu")} onClick={() => setMobileOpen(false)}><X size={19} /></button>
